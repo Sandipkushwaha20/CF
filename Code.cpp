@@ -26,7 +26,8 @@ ______#####______;###________###______#________
 ________##_______####________####______________
 */
 
-#include <bits/stdc++.h>
+#include "bits/stdc++.h"
+
 using namespace std;
 #define int long long
 
@@ -80,10 +81,19 @@ typedef priority_queue<int , vi , greater<int>> min_heap;
 #define MS multiset
 
 //! *************************FIND LCM*******************
-int lcm(int a, int b) {
-    return (a*b)/__gcd(a, b);
+// Custom GCD function as fallback
+int gcd(int a, int b) {
+    while (b != 0) {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
 }
 
+int lcm(int a, int b) {
+    return (a * b) / gcd(a, b); 
+}
 
 
 //! **************************CHECK PRIME NO.****************//
@@ -164,64 +174,20 @@ int nCr(int n, int r){
 
 
 //! ******************************Logic*********************
-bool isValid(int r , int c , int n , int m){
-    return r >= 0 && c >= 0 && r < n && c < m;
-}
 
-void dfs(int r , int c , vii& vis , vcc& arr , int cnt, max_heap& pq){
-    vis[r][c] = 1;
-    if(arr[r][c] == 'B'){
-        // cout<<cnt<<" ";
-        pq.push(-cnt); 
-        return;
-    }
-    cnt++;
-    // cout<<cnt<<" , ";
-    int n = arr.size() , m = arr[0].size();
-    int dr[] = {-1 , 0 , +1 , 0};
-    int dc[] = {0 , +1 , 0 , -1};
 
-    FOR(i , 0 , 4){
-        int nr = r + dr[i];
-        int nc = c + dc[i];
-
-        if(isValid(nr , nc , n , m) && !vis[nr][nc] && (arr[nr][nc] == '.' || arr[nr][nc] == 'B')){
-            dfs(nr , nc , vis , arr , cnt , pq);
-            cnt--;
-        }
-    }
-
-    // vis[r][c] = 0;
-    
-}
 
 void solve() {
-    int n , m; cin>>n>>m;
-    vcc arr(n , vc(m));
+    int n; cin>>n;
+    int ans = 0;
     FOR(i , 0 , n){
-        FOR(j , 0 , m){ cin>>arr[i][j];
-        // if(arr[i][j] == 'B') cout<<i<<" "<<j<<"   ";
-        }
+        int a; cin>> a;
+        if(a == 0) ans++;
+        else ans += a;
     }
 
-    // int cnt = 1e9;
-    vii vis(n , vi(m , 0));
-    max_heap pq;
-    FOR(i , 0 , n){
-        FOR(j , 0 , m){
-            if(!vis[i][j] && arr[i][j] == 'A'){
-                // cout<<i<<" "<<j<<"   ";
-                dfs(i , j , vis , arr , 0 , pq);
-            }
-        }
-    }
-    if(!pq.size()){
-        naa;
-        re;
-    }
+    cout<<ans<<endl;
 
-    haa;
-    cout<<abs(pq.top())<<endl;
 }
 
 
@@ -232,15 +198,12 @@ int32_t main()
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    // int t;
-    // cin >> t;
-    // while (t--)
-    // {
-        // solve();
-    // }
-    int a, b; cin>>a>>b;
-    cout<<lcm(a, b)<<endl;
-    return 0;
+    int t;
+    cin >> t;
+    while (t--)
+    {
+        solve();
+    }
 
 }
 

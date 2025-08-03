@@ -1,0 +1,1 @@
+{"name":"Local: Code","url":"/Users/sandipCoder/Downloads/CF/Code.cpp","tests":[{"id":1754217059907,"input":"2\n3\n0 1 1\n3\n1 2 3","output":"3\n6"},{"id":1754218828809,"input":"","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/Users/sandipCoder/Downloads/CF/Code.cpp","group":"local","local":true}
